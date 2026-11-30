@@ -1,0 +1,50 @@
+Evidencia 2 - almacenamiento de los vectores
+
+modelo usado para los vectores: paraphrase-multilingual-MiniLM-L12-v2
+se guardaron 1940 fragmentos, cada vector tiene 384 dimensiones
+la tabla ocupa 2048 kB y los indices 3984 kB
+
+fragmentos por categoria:
+  Académico: 594
+  Gobierno universitario: 422
+  Vida estudiantil: 350
+  Becas y financiamiento: 246
+  Investigación: 192
+  Convivencia y disciplina: 136
+
+fragmentos por documento:
+  Reglamento General de la Ley Orgánica de la UNAH: 422
+  Normas Académicas de la UNAH: 417
+  Reglamento Electoral Estudiantil de la UNAH: 293
+  Reglamento del Sistema de Investigación Científica y Tecnológica de la UNAH: 192
+  Normas Académicas de la Educación Superior: 177
+  Reglamento de Becas de Investigación de la UNAH: 159
+  Reglamento contra el Acoso Sexual en la UNAH: 136
+  Reglamento de Crédito Educativo: 87
+  Reglamento General de la Vicerrectoría de Orientación y Asuntos Estudiantiles: 57
+
+algunos registros leidos de la base:
+
+id: 1
+vector: [-0.0402, 0.0355, -0.0463, -0.0101, 0.0574, -0.0452] ... (384 valores)
+contenido: Seccit UNAH Í UMIVERSIDAD NACIONAL ¿AUTÓNOMA DE HONDUNAS CERTIFICACIÓN Universidad Nacional Autónoma de Honduras (UNAH), por este acto CERTIFICA el Ac...
+documento: Normas Académicas de la UNAH
+categoria: Académico
+fuente: La Gaceta No. 33,630 (13/01/2015) - Consejo Universitario UNAH
+pagina: 9
+
+id: 970
+vector: [0.0054, 0.0373, -0.0043, -0.0226, 0.0951, -0.0746] ... (384 valores)
+contenido: Mantener y promover en la comunidad universitaria un conjunto de valores que garanticen un accionar ético, justo, solidario y responsable de todos sus...
+documento: Reglamento General de la Ley Orgánica de la UNAH
+categoria: Gobierno universitario
+fuente: La Gaceta - Consejo Universitario UNAH
+pagina: 2
+
+id: 1940
+vector: [0.0456, 0.0721, 0.0017, -0.0176, 0.0296, -0.0172] ... (384 valores)
+contenido: administradores y comisario, De no reunirse el quórum 'de la ley en fecha indicada, la Asamblea 'se verificará el día siguiénte en el mismo lugar y ho...
+documento: Reglamento contra el Acoso Sexual en la UNAH
+categoria: Convivencia y disciplina
+fuente: La Gaceta - Consejo Universitario UNAH
+pagina: 58

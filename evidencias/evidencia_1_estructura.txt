@@ -1,0 +1,34 @@
+Evidencia 1 - creacion de la estructura
+
+PostgreSQL 16.16 (Debian 16.16-1.pgdg12+1), pgvector 0.8.7
+
+Tabla:
+CREATE TABLE fragmentos_unah (
+    id         BIGINT PRIMARY KEY,
+    vector     VECTOR(384) NOT NULL,
+    contenido  TEXT NOT NULL,
+    documento  TEXT NOT NULL,
+    categoria  TEXT NOT NULL,
+    fuente     TEXT NOT NULL,
+    pagina     INT
+);
+
+Indices:
+CREATE INDEX idx_fragmentos_unah_hnsw ON fragmentos_unah
+    USING hnsw (vector vector_cosine_ops)
+    WITH (m = 16, ef_construction = 100);
+CREATE INDEX idx_fragmentos_unah_categoria ON fragmentos_unah (categoria);
+
+Columnas guardadas en la base:
+  id  bigint  (nulo: NO)
+  vector  vector(384)  (nulo: NO)
+  contenido  text  (nulo: NO)
+  documento  text  (nulo: NO)
+  categoria  text  (nulo: NO)
+  fuente  text  (nulo: NO)
+  pagina  integer  (nulo: YES)
+
+Indices que tiene la tabla:
+  fragmentos_unah_pkey: CREATE UNIQUE INDEX fragmentos_unah_pkey ON public.fragmentos_unah USING btree (id)
+  idx_fragmentos_unah_hnsw: CREATE INDEX idx_fragmentos_unah_hnsw ON public.fragmentos_unah USING hnsw (vector vector_cosine_ops) WITH (m='16', ef_construction='100')
+  idx_fragmentos_unah_categoria: CREATE INDEX idx_fragmentos_unah_categoria ON public.fragmentos_unah USING btree (categoria)

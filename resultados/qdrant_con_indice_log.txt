@@ -1,0 +1,76 @@
+
+==============================================================================
+PRUEBA DE QDRANT CON ÍNDICE HNSW
+1940 fragmentos reales, 13 preguntas, 10 repeticiones
+==============================================================================
+
+==============================================================================
+1. Conexión
+==============================================================================
+Qdrant servidor: 1.20.2
+Tiempo: 434.15 ms
+
+==============================================================================
+2. Creación de la estructura (6 campos + pagina, métrica coseno)
+==============================================================================
+Tiempo: 63.24 ms
+
+==============================================================================
+3. Inserción de 1940 fragmentos
+==============================================================================
+Tiempo: 680.66 ms (0.3509 ms por registro)
+Registros en la base: 1940
+
+==============================================================================
+4. Creación del índice HNSW (coseno)
+==============================================================================
+Tiempo: 317.44 ms  |  Tamaño en disco: n/d
+
+==============================================================================
+5-6. Consultas coseno con K=[3, 5, 10] y relevancia
+==============================================================================
+K=3  | 130 mediciones | mín 4.792  máx 34.012  prom 14.340 ms | top-1 0.61  precisión 0.54  coincide con exacta 1.00
+K=5  | 130 mediciones | mín 4.818  máx 32.484  prom 15.712 ms | top-1 0.61  precisión 0.49  coincide con exacta 1.00
+K=10 | 130 mediciones | mín 5.208  máx 72.811  prom 15.599 ms | top-1 0.61  precisión 0.50  coincide con exacta 1.00
+
+==============================================================================
+7. Consulta filtrada por categoría (K=5)
+==============================================================================
+mín 4.791  máx 46.021  prom 16.124 ms | filtro respetado: True | precisión 0.85
+
+==============================================================================
+8. Comparación de métricas (K=5)
+==============================================================================
+coseno          mín 4.926  máx 30.888  prom 15.404 ms | top-1 0.61  precisión 0.49
+euclidiana      mín 5.147  máx 39.912  prom 15.211 ms | top-1 0.61  precisión 0.49
+producto_punto  mín 5.039  máx 39.052  prom 15.432 ms | top-1 0.61  precisión 0.49
+¿Las 3 métricas devuelven el mismo primer resultado? True
+
+==============================================================================
+9. Escalabilidad (niveles: 1940, 5000, 10000, 25000)
+==============================================================================
+registros |  inserción |     índice |    tamaño | consulta K=10 (mín / máx / prom) | coincide con exacta
+     1940 |    390.7ms |    233.8ms |       n/d |    4.897 /   34.024 /   14.833 ms | 1.000
+     5000 |    741.7ms |    145.8ms |       n/d |    5.480 /   39.311 /   16.458 ms | 1.000
+    10000 |   1683.1ms |    270.7ms |       n/d |    6.031 /   40.864 /   20.805 ms | 1.000
+    25000 |   5410.9ms |    787.1ms |       n/d |    5.539 /   38.677 /   17.806 ms | 1.000
+
+==============================================================================
+10. Cómo resolvió la base la consulta (25000 registros)
+==============================================================================
+Colección: fragmentos
+Estado: green
+Puntos: 25000
+Vectores indexados en HNSW: 25000
+Segmentos: 4
+HNSW: m=16 ef_construct=100 full_scan_threshold=10000 max_indexing_threads=0 on_disk=False memory=None payload_m=None inline_storage=None
+Umbral de indexación: 1
+Índices de metadatos: ['categoria']
+
+==============================================================================
+Archivos guardados
+==============================================================================
+  resultados/qdrant_con_indice_resumen.csv
+  resultados/qdrant_con_indice_mediciones.csv
+  resultados/qdrant_con_indice_log.txt
+  Mediciones individuales: 1430

@@ -1,0 +1,80 @@
+
+==============================================================================
+PRUEBA DE PGVECTOR SIN ÍNDICE (búsqueda exacta)
+1940 fragmentos reales, 13 preguntas, 10 repeticiones
+==============================================================================
+
+==============================================================================
+1. Conexión
+==============================================================================
+PostgreSQL: 160016  |  pgvector: 0.8.7
+Tiempo: 79.41 ms
+
+==============================================================================
+2. Creación de la estructura (6 campos + pagina, métrica coseno)
+==============================================================================
+Tiempo: 22.71 ms
+
+==============================================================================
+3. Inserción de 1940 fragmentos
+==============================================================================
+Tiempo: 126.73 ms (0.0653 ms por registro)
+Registros en la base: 1940
+
+==============================================================================
+4. Sin índice: cada consulta recorre todos los registros
+==============================================================================
+Tamaño en disco: 4.6 MB
+
+==============================================================================
+5-6. Consultas coseno con K=[3, 5, 10] y relevancia
+==============================================================================
+K=3  | 130 mediciones | mín 7.210  máx 23.008  prom 9.904 ms | top-1 0.61  precisión 0.54  coincide con exacta 1.00
+K=5  | 130 mediciones | mín 6.981  máx 13.812  prom 8.235 ms | top-1 0.61  precisión 0.49  coincide con exacta 1.00
+K=10 | 130 mediciones | mín 7.121  máx 10.565  prom 8.345 ms | top-1 0.61  precisión 0.50  coincide con exacta 1.00
+
+==============================================================================
+7. Consulta filtrada por categoría (K=5)
+==============================================================================
+mín 1.378  máx 5.392  prom 2.557 ms | filtro respetado: True | precisión 0.85
+
+==============================================================================
+8. Comparación de métricas (K=5)
+==============================================================================
+coseno          mín 6.965  máx 11.351  prom 8.176 ms | top-1 0.61  precisión 0.49
+euclidiana      mín 6.997  máx 15.836  prom 8.289 ms | top-1 0.61  precisión 0.49
+producto_punto  mín 7.231  máx 18.880  prom 8.906 ms | top-1 0.61  precisión 0.49
+¿Las 3 métricas devuelven el mismo primer resultado? True
+
+==============================================================================
+9. Escalabilidad (niveles: 1940, 5000, 10000, 25000)
+==============================================================================
+registros |  inserción |     índice |    tamaño | consulta K=10 (mín / máx / prom) | coincide con exacta
+     1940 |    102.9ms |  no aplica |     4.6MB |    6.927 /   10.479 /    8.172 ms | 1.000
+     5000 |    132.8ms |  no aplica |   10.66MB |    9.231 /   13.865 /   10.959 ms | 1.000
+    10000 |    116.2ms |  no aplica |   20.77MB |   11.572 /   48.303 /   14.527 ms | 1.000
+    25000 |    330.6ms |  no aplica |    50.1MB |   15.332 /   29.093 /   18.921 ms | 1.000
+
+==============================================================================
+10. Cómo resolvió la base la consulta (25000 registros)
+==============================================================================
+Limit  (cost=10937.43..10938.59 rows=10 width=88) (actual time=15.614..18.511 rows=10 loops=1)
+  ->  Gather Merge  (cost=10937.43..34334.69 rows=200534 width=88) (actual time=15.613..18.507 rows=10 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        ->  Sort  (cost=9937.40..10188.07 rows=100267 width=88) (actual time=12.199..12.201 rows=9 loops=3)
+              Sort Key: ((vector <=> '[vector de 384 dimensiones]'::vector))
+              Sort Method: top-N heapsort  Memory: 27kB
+              Worker 0:  Sort Method: top-N heapsort  Memory: 27kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 27kB
+              ->  Parallel Seq Scan on fragmentos  (cost=0.00..7770.67 rows=100267 width=88) (actual time=0.055..9.913 rows=8333 loops=3)
+Planning Time: 0.082 ms
+Execution Time: 18.536 ms
+
+==============================================================================
+Archivos guardados
+==============================================================================
+  resultados/pgvector_sin_indice_resumen.csv
+  resultados/pgvector_sin_indice_mediciones.csv
+  resultados/pgvector_sin_indice_log.txt
+  Mediciones individuales: 1430
